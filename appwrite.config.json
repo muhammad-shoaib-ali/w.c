@@ -1,0 +1,22 @@
+{
+    "organizationId": "6a2ef1230017735247d9",
+    "projectId": "worldcup-api-2026",
+    "projectName": "WorldCup API 2026",
+    "functions": [
+        {
+            "functionId": "worldcup-api-fn",
+            "name": "WorldCup API",
+            "runtime": "node-22.0",
+            "execute": ["any"],
+            "events": [],
+            "schedule": "",
+            "timeout": 30,
+            "enabled": true,
+            "logging": true,
+            "entrypoint": "src/main.js",
+            "buildCommands": "",
+            "scopes": [],
+            "path": "functions/worldcup-api"
+        }
+    ]
+}

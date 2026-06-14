@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { apiUrl } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 
 export interface SquadPlayer {
   id: number;
@@ -34,7 +34,7 @@ export function useSquad(tla: string | undefined) {
     setError(null);
     setSquad(null);
 
-    fetch(apiUrl(`/api/squads/${tla}`))
+    apiFetch(`/api/squads/${tla}`)
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<{ squad: SquadTeam }>;

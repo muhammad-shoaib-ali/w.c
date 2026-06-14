@@ -14,7 +14,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { apiUrl } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 import { useColors } from "@/hooks/useColors";
 
 interface Message {
@@ -67,7 +67,7 @@ export default function AIScreen() {
       const history = [...messages].reverse().map(({ role, content }) => ({ role, content }));
       const apiMessages = [...history, { role: "user" as const, content: trimmed }];
 
-      const res = await fetch(apiUrl("/api/ai/chat"), {
+      const res = await apiFetch("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: apiMessages }),

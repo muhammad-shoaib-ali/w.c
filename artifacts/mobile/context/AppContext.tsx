@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { apiUrl } from "@/lib/api";
+import { apiFetch } from "@/lib/api";
 
 // ── Types matching ESPN API response ─────────────────────────────────────────
 
@@ -185,7 +185,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setMatchesLoading(true);
     setMatchesError(null);
     try {
-      const res = await fetch(apiUrl("/api/matches"));
+      const res = await apiFetch("/api/matches");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { matches: Match[] };
       if (Array.isArray(data.matches)) setMatches(data.matches);
@@ -199,7 +199,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const refreshTeams = useCallback(async () => {
     setTeamsLoading(true);
     try {
-      const res = await fetch(apiUrl("/api/teams"));
+      const res = await apiFetch("/api/teams");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { teams: Team[] };
       if (Array.isArray(data.teams)) setTeams(data.teams);
@@ -213,7 +213,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const refreshPlayers = useCallback(async () => {
     setPlayersLoading(true);
     try {
-      const res = await fetch(apiUrl("/api/players"));
+      const res = await apiFetch("/api/players");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { players: Player[] };
       if (Array.isArray(data.players) && data.players.length) setPlayers(data.players);
@@ -228,7 +228,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setNewsLoading(true);
     setNewsError(null);
     try {
-      const res = await fetch(apiUrl("/api/news"));
+      const res = await apiFetch("/api/news");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { articles: NewsItem[] };
       if (Array.isArray(data.articles)) setNews(data.articles);
