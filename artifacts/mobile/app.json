@@ -49,6 +49,12 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "224fc10a-e194-45b0-b118-dafb862d5003"
+      }
+    },
+    "owner": "muhammad.shoaib.cloud"
   }
 }

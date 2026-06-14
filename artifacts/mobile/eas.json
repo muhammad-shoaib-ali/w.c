@@ -7,7 +7,9 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR_API_SERVER_URL_HERE"
+        "EXPO_PUBLIC_APPWRITE_PROJECT": "worldcup-api-2026",
+        "EXPO_PUBLIC_APPWRITE_FUNCTION": "worldcup-api-fn",
+        "EXPO_PUBLIC_APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io"
       }
     },
     "preview": {
@@ -16,7 +18,9 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR_API_SERVER_URL_HERE"
+        "EXPO_PUBLIC_APPWRITE_PROJECT": "worldcup-api-2026",
+        "EXPO_PUBLIC_APPWRITE_FUNCTION": "worldcup-api-fn",
+        "EXPO_PUBLIC_APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io"
       }
     },
     "production": {
@@ -24,7 +28,9 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://YOUR_API_SERVER_URL_HERE"
+        "EXPO_PUBLIC_APPWRITE_PROJECT": "worldcup-api-2026",
+        "EXPO_PUBLIC_APPWRITE_FUNCTION": "worldcup-api-fn",
+        "EXPO_PUBLIC_APPWRITE_ENDPOINT": "https://fra.cloud.appwrite.io"
       }
     }
   },
